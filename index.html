@@ -184,9 +184,7 @@
       transition: 0.3s;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-3px);
-    }
+    .btn-primary:hover { transform: translateY(-3px); }
 
     .btn-secondary {
       background: var(--bg-card);
@@ -229,9 +227,7 @@
       margin: 0;
     }
 
-    section {
-      padding: 75px 0;
-    }
+    section { padding: 75px 0; }
 
     .section-title {
       text-align: center;
@@ -270,12 +266,16 @@
       gap: 24px;
     }
 
+    /* بطاقات الخدمات الثابتة */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 30px 24px;
       transition: 0.35s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .card:hover {
@@ -306,6 +306,14 @@
     .card p {
       color: var(--text-muted);
       font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .service-req {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
     }
 
     /* معرض الأعمال والفلترة */
@@ -371,9 +379,7 @@
       transition: transform 0.4s ease;
     }
 
-    .portfolio-card:hover .portfolio-img-box img {
-      transform: scale(1.06);
-    }
+    .portfolio-card:hover .portfolio-img-box img { transform: scale(1.06); }
 
     .portfolio-placeholder {
       text-align: center;
@@ -383,7 +389,6 @@
     .portfolio-placeholder span {
       font-size: 3rem;
       display: block;
-      margin-bottom: 6px;
     }
 
     .portfolio-tag {
@@ -452,9 +457,7 @@
       font-size: 0.88rem;
     }
 
-    .portfolio-link:hover {
-      color: var(--primary);
-    }
+    .portfolio-link:hover { color: var(--primary); }
 
     /* الباقات */
     .package-card {
@@ -484,29 +487,16 @@
       margin-bottom: 12px;
     }
 
-    .package-card h3 {
-      font-size: 1.35rem;
-      margin-bottom: 8px;
-    }
+    .package-card h3 { font-size: 1.35rem; margin-bottom: 8px; }
+    .package-card p.desc { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 20px; }
 
-    .package-card p.desc {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 20px;
-    }
-
-    .pkg-list {
-      list-style: none;
-      margin-bottom: 28px;
-    }
-
+    .pkg-list { list-style: none; margin-bottom: 28px; }
     .pkg-list li {
       padding: 8px 0;
       border-bottom: 1px solid rgba(255,255,255,0.05);
       font-size: 0.94rem;
       color: #e2e8f0;
     }
-
     .pkg-list li::before {
       content: "✓ ";
       color: var(--primary);
@@ -611,14 +601,7 @@
     }
 
     .form-group { margin-bottom: 18px; }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 8px;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 0.95rem; }
     .form-group input,
     .form-group select,
     .form-group textarea {
@@ -634,9 +617,7 @@
 
     .form-group input:focus,
     .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--primary);
-    }
+    .form-group textarea:focus { border-color: var(--primary); }
 
     .submit-btn {
       width: 100%;
@@ -653,7 +634,7 @@
 
     .submit-btn:hover { opacity: 0.92; }
 
-    /* لوحة التحكم المنفصلة لإدارة الصور والمشاريع */
+    /* لوحة التحكم المستقلة لإدارة المشاريع */
     .admin-modal {
       display: none;
       position: fixed;
@@ -669,7 +650,7 @@
       background: #0d1422;
       border: 1px solid var(--primary);
       border-radius: 20px;
-      max-width: 750px;
+      max-width: 760px;
       margin: auto;
       padding: 30px;
     }
@@ -751,10 +732,10 @@
       background: none;
       border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 5px 14px;
+      padding: 6px 16px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       margin-top: 12px;
     }
 
@@ -779,7 +760,7 @@
       <a href="#" class="logo">ATLAS</a>
       <div class="nav-links">
         <a href="#services" class="link">خدماتنا</a>
-        <a href="#portfolio" class="link">أعمالنا</a>
+        <a href="#portfolio" class="link">أمثلة أعمالنا</a>
         <a href="#packages" class="link">الباقات</a>
         <a href="#faq" class="link">الأسئلة الشائعة</a>
         <a href="#start" class="nav-btn">ابدأ مشروعك</a>
@@ -792,10 +773,10 @@
     <section class="hero container">
       <div class="badge">وكالة حلول رقمية وذكاء اصطناعي ⚡️</div>
       <h1>نبني ونُدير <span>واجهتك الرقمية</span> بأعلى معايير الاحترافية</h1>
-      <p>نحوّل فكرتك أو مشروعك التجاري إلى حضور رقمي متكامل؛ من تصميم المواقع والمتاجر الإلكترونية السريعة، إلى إدارة صفحات إنستجرام وإنتاج محتوى إعلاني بالذكاء الاصطناعي.</p>
+      <p>نحوّل فكرتك أو مشروعك التجاري إلى حضور رقمي متكامل؛ من تصميم المواقع وبناء المتاجر الإلكترونية المتكاملة، إلى إدارة صفحات إنستجرام وإنتاج محتوى إعلاني بالذكاء الاصطناعي.</p>
       <div class="hero-btns">
         <a href="#start" class="btn-primary">احجز استشارة مجانية الآن</a>
-        <a href="#portfolio" class="btn-secondary">شاهد نماذج أعمالنا</a>
+        <a href="#services" class="btn-secondary">اكتشف خدماتنا</a>
       </div>
 
       <div class="stats-bar">
@@ -818,43 +799,55 @@
       </div>
     </section>
 
-    <!-- الخدمات -->
+    <!-- الخدمات الأساسية الثابتة (تظل موجودة دائماً مهما غيرت أو حذفت من المشاريع) -->
     <section id="services" class="container">
       <div class="section-title">
         <span>ماذا نقدم؟</span>
-        <h2>خدماتنا المتكاملة في ATLAS</h2>
-        <p>كل ما يحتاجه مشروعك للانطلاق والنمو أونلاين في مكان واحد</p>
+        <h2>خدماتنا الأساسية في ATLAS</h2>
+        <p>حلول رقمية متكاملة مصممة لتنمية مشروعك وزيادة مبيعاتك</p>
       </div>
       <div class="grid-4">
         <div class="card">
-          <div class="card-icon">🌐</div>
-          <h3>تصميم المواقع وصفحات الهبوط</h3>
-          <p>مواقع تعريفية وصفحات هبوط عصرية وسريعة، مصممة خصيصاً لعرض خدماتك وتحويل الزوار إلى عملاء.</p>
+          <div>
+            <div class="card-icon">🌐</div>
+            <h3>تصميم المواقع وصفحات الهبوط</h3>
+            <p>مواقع تعريفية وصفحات هبوط عصرية وسريعة، مصممة خصيصاً لعرض خدماتك وتحويل الزوار إلى عملاء.</p>
+          </div>
+          <a href="#start" class="service-req" onclick="selectPkg('تصميم موقع أو صفحة هبوط')">اطلب الخدمة ←</a>
         </div>
         <div class="card">
-          <div class="card-icon">🛒</div>
-          <h3>بناء المتاجر الإلكترونية</h3>
-          <p>تجهيز متجر إلكتروني متكامل لعرض منتجاتك، سلة مشتريات ذكية، وتنظيم الدفع والشحن بكل سهولة.</p>
+          <div>
+            <div class="card-icon">🛒</div>
+            <h3>بناء متاجر إلكترونية متكاملة</h3>
+            <p>تجهيز متجر إلكتروني احترافي لعرض منتجاتك بأقسام منظمة، سلة مشتريات ذكية، وربط وسائل الدفع والشحن.</p>
+          </div>
+          <a href="#start" class="service-req" onclick="selectPkg('بناء متجر إلكتروني')">اطلب الخدمة ←</a>
         </div>
         <div class="card">
-          <div class="card-icon">📱</div>
-          <h3>إدارة صفحات إنستجرام</h3>
-          <p>تخطيط المحتوى، تنسيق الهوية البصرية (Grid)، كتابة الكابشن الجذاب، وإدارة حسابك لبناء ثقة حقيقية.</p>
+          <div>
+            <div class="card-icon">📱</div>
+            <h3>إدارة صفحات إنستجرام</h3>
+            <p>تخطيط المحتوى، تنسيق الهوية البصرية (Grid)، كتابة الكابشن الجذاب، وإدارة حسابك لبناء ثقة حقيقية.</p>
+          </div>
+          <a href="#start" class="service-req" onclick="selectPkg('إدارة صفحة إنستجرام')">اطلب الخدمة ←</a>
         </div>
         <div class="card">
-          <div class="card-icon">🤖</div>
-          <h3>إعلانات ومحتوى بالـ AI</h3>
-          <p>إنتاج صور وفيديوهات إعلانية احترافية لمنتجاتك بأحدث أدوات الذكاء الاصطناعي وبجودة مبهرة.</p>
+          <div>
+            <div class="card-icon">🤖</div>
+            <h3>إعلانات ومحتوى بالـ AI</h3>
+            <p>إنتاج صور وفيديوهات إعلانية احترافية لمنتجاتك بأحدث أدوات الذكاء الاصطناعي وبجودة مبهرة.</p>
+          </div>
+          <a href="#start" class="service-req" onclick="selectPkg('تصميمات وإعلانات بالذكاء الاصطناعي')">اطلب الخدمة ←</a>
         </div>
       </div>
     </section>
 
-    <!-- معرض الأعمال الديناميكي -->
+    <!-- معرض المشاريع المستقل (تضيف وتحذف وتبدل فيه براحتك تماماً) -->
     <section id="portfolio" class="container">
       <div class="section-title">
-        <span>سابقة الأعمال</span>
-        <h2>نماذج من مشاريعنا</h2>
-        <p>تصفح أحدث المواقع، المتاجر الإلكترونية، والتصميمات التي نفذها فريق ATLAS</p>
+        <span>معرض الأعمال</span>
+        <h2>أمثلة ونماذج من مشاريعنا</h2>
+        <p>نماذج مختارة توضح جودة التنفيذ — يمكنك طلب مشروع مخصص لهويتك الآن</p>
       </div>
 
       <div class="filter-btns">
@@ -1013,18 +1006,18 @@
     </section>
   </main>
 
-  <!-- لوحة التحكم المنفصلة لإدارة الصور والمشاريع -->
+  <!-- لوحة التحكم المستقلة لإدارة المشاريع والصور -->
   <div class="admin-modal" id="adminModal">
     <div class="admin-content">
       <div class="admin-header">
-        <h3>⚙️ لوحة إدارة المشاريع والصور (اختياري)</h3>
+        <h3>⚙️ إدارة أمثلة المشاريع (إضافة / حذف / تبديل)</h3>
         <button class="close-admin" onclick="toggleAdmin(false)">إغلاق ✕</button>
       </div>
 
       <form id="addProjectForm" style="margin-bottom: 25px; border-bottom: 1px solid var(--border); padding-bottom: 20px;">
         <div class="form-group">
-          <label>عنوان المشروع</label>
-          <input type="text" id="newTitle" placeholder="مثال: موقع عيادة د. محمد" required />
+          <label>اسم المشروع أو النموذج</label>
+          <input type="text" id="newTitle" placeholder="مثال: متجر Mystickers أو موقع عيادة" required />
         </div>
         <div class="form-group">
           <label>التصنيف</label>
@@ -1039,73 +1032,80 @@
           <textarea id="newDesc" rows="2" placeholder="وصف مختصر للمشروع..." required></textarea>
         </div>
         <div class="form-group">
-          <label>رابط المعاينة الحية (اختياري - اتركه فارغاً لو مفيش رابط)</label>
+          <label>رابط المعاينة الحية (اختياري تماماً)</label>
           <input type="url" id="newLink" placeholder="https://..." />
         </div>
         <div class="form-group">
           <label>صورة المشروع (اختياري تماماً - ارفع من جهازك أو اتركه فارغاً)</label>
           <input type="file" id="newImageFile" accept="image/*" />
         </div>
-        <button type="submit" class="submit-btn">+ إضافة المشروع للمعرض</button>
+        <button type="submit" class="submit-btn">+ إضافة المشروع إلى المعرض</button>
       </form>
 
-      <h4 style="margin-bottom: 12px;">المشاريع الحالية (تغيير صورة / حذف):</h4>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h4>المشاريع المعروضة حالياً:</h4>
+        <button class="btn-sm" style="background:#334155; color:#fff;" onclick="resetToDefault()">إعادة النماذج الافتراضية</button>
+      </div>
       <div id="manageList"></div>
 
-      <button class="btn-sm btn-export" onclick="exportUpdatedHTML()">📋 نسخ الكود الكامل بعد التعديل (لتحديث GitHub بضغطة واحدة)</button>
+      <button class="btn-sm btn-export" onclick="exportUpdatedHTML()">📋 نسخ الكود الكامل بعد التعديل (لتثبيت التغييرات على GitHub)</button>
       <p id="exportMsg" style="color: #10b981; font-size: 0.85rem; margin-top: 8px; display: none;">✅ تم نسخ الكود المحدّث بالكامل! افتح index.html على GitHub واعمل Paste.</p>
     </div>
   </div>
 
   <!-- زر واتساب عائم -->
-  <a href="https://wa.me/201025525566" target="_blank" class="float-wa">
+  <a href="https://wa.me/201557873884" target="_blank" class="float-wa">
     <span>تواصل واتساب</span> 💬
   </a>
 
   <footer>
     <div class="container">
       <p>© 2026 ATLAS Digital Agency — نصنع ونُدير حضورك الرقمي</p>
-      <button class="admin-trigger" onclick="openAdminWithPass()">⚙️ إدارة المشاريع والصور</button>
+      <button class="admin-trigger" onclick="openAdminWithPass()">⚙️ إدارة أمثلة المشاريع</button>
     </div>
   </footer>
 
   <script>
-    // بيانات المشاريع الافتراضية (الصورة اختيارية تماماً "")
+    // النماذج الافتراضية العامة (مستقلة تماماً عن قسم الخدمات)
     const defaultProjects = [
       {
-        title: "متجر Mystickers الإلكتروني",
+        title: "بناء متاجر إلكترونية متكاملة",
         category: "store",
         tag: "متجر إلكتروني",
-        emoji: "🛍️",
-        desc: "متجر إلكتروني متكامل لبيع الستيكرز والمنتجات المطبوعة مع أقسام متعددة، سلة مشتريات، ونظام شحن ودفع إلكتروني.",
-        link: "https://mystickers.odoo.com",
-        image: ""
-      },
-      {
-        title: "تصميمات عيادات ومراكز طبية",
-        category: "design",
-        tag: "هوية وسوشيال ميديا",
-        emoji: "🏥",
-        desc: "تصميم بوستات تعريفية وجداول مواعيد احترافية لعيادات ومراكز طبية بهوية بصرية منظمة تجذب المرضى.",
+        emoji: "🛒",
+        desc: "تصميم وتجهيز متاجر إلكترونية احترافية لعرض المنتجات بأقسام منظمة، سلة مشتريات ذكية، وربط وسائل الدفع والشحن.",
         link: "",
         image: ""
       },
       {
-        title: "أنظمة إدارة وحجز ذكية",
+        title: "تصميم مواقع وصفحات هبوط",
         category: "web",
-        tag: "نظام ويب تفاعلي",
-        emoji: "💻",
-        desc: "تطوير واجهات ويب تفاعلية وأنظمة تنظيم مواعيد وحجوزات سهلة الاستخدام ومتوافقة مع جميع الهواتف.",
+        tag: "موقع تعريفي",
+        emoji: "🌐",
+        desc: "تطوير مواقع عصرية سريعة الاستجابة للعيادات والشركات والبراندات مع ربط مباشر بالحجز والتواصل.",
+        link: "",
+        image: ""
+      },
+      {
+        title: "هوية بصرية ومحتوى بالـ AI",
+        category: "design",
+        tag: "تصميم ومحتوى AI",
+        emoji: "🎨",
+        desc: "تصميم بوستات سوشيال ميديا وحملات إعلانية احترافية بالذكاء الاصطناعي تبرز هوية مشروعك وتجذب العملاء.",
         link: "",
         image: ""
       }
     ];
 
-    let projects = JSON.parse(localStorage.getItem('atlas_projects')) || defaultProjects;
+    // نستخدم مفتاح تخزين جديد v3 لضمان عدم ظهور أي بيانات قديمة مخزنة
+    let projects = JSON.parse(localStorage.getItem('atlas_projects_v3'));
+    if (!projects) {
+      projects = defaultProjects;
+    }
     let currentFilter = 'all';
 
     function saveProjects() {
-      localStorage.setItem('atlas_projects', JSON.stringify(projects));
+      localStorage.setItem('atlas_projects_v3', JSON.stringify(projects));
       renderProjects();
       renderManageList();
     }
@@ -1114,9 +1114,20 @@
       const grid = document.getElementById('portfolioGrid');
       grid.innerHTML = '';
 
-      projects.forEach((proj) => {
-        if (currentFilter !== 'all' && proj.category !== currentFilter) return;
+      const filtered = projects.filter(p => currentFilter === 'all' || p.category === currentFilter);
 
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="portfolio-card" style="grid-column: 1 / -1; text-align:center; padding:40px 20px;">
+            <h3>ننفذ مشاريع مخصصة في هذا المجال حسب طلبك 🚀</h3>
+            <p style="margin: 10px auto 20px; max-width:500px;">تواصل معنا الآن لمناقشة تفاصيل مشروعك والحصول على خطة تنفيذ وعرض سعر مخصص.</p>
+            <div><a href="#start" class="live-btn">اطلب مشروعك الآن ←</a></div>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((proj) => {
         const mediaHtml = proj.image
           ? `<img src="${proj.image}" alt="${proj.title}">`
           : `<div class="portfolio-placeholder"><span>${proj.emoji || '🚀'}</span></div>`;
@@ -1138,7 +1149,7 @@
               </div>
               <div class="portfolio-actions">
                 ${liveBtnHtml}
-                <a href="#start" class="portfolio-link">اطلب مثله ←</a>
+                <a href="#start" class="portfolio-link" onclick="selectPkg('${proj.title}')">اطلب مثله ←</a>
               </div>
             </div>
           </div>
@@ -1153,7 +1164,6 @@
       renderProjects();
     }
 
-    // إدارة لوحة التحكم
     function openAdminWithPass() {
       const pass = prompt("أدخل رمز الإدارة (الافتراضي: 1234):");
       if (pass === "1234") {
@@ -1171,27 +1181,30 @@
     function renderManageList() {
       const list = document.getElementById('manageList');
       list.innerHTML = '';
+      if (projects.length === 0) {
+        list.innerHTML = '<p style="color:var(--text-muted); font-size:0.9rem;">لا توجد مشاريع مضافة حالياً. يمكنك إضافة أي مشروع من الفورم أعلاه.</p>';
+        return;
+      }
       projects.forEach((proj, index) => {
         list.innerHTML += `
           <div class="manage-item">
             <div>
               <strong>${proj.title}</strong>
-              <span style="color:var(--text-muted); font-size:0.82rem; display:block;">${proj.image ? '🖼️ يحتوي على صورة' : 'بدون صورة (افتراضي)'}</span>
+              <span style="color:var(--text-muted); font-size:0.82rem; display:block;">${proj.tag} • ${proj.image ? '🖼️ بصورة' : 'بدون صورة'}</span>
             </div>
-            <div style="display:flex; gap:6px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <label class="btn-sm btn-change-img" style="cursor:pointer;">
                 تغيير/رفع صورة
                 <input type="file" accept="image/*" style="display:none;" onchange="changeProjectImage(${index}, this)">
               </label>
               ${proj.image ? `<button class="btn-sm" style="background:#475569;color:#fff;" onclick="removeProjectImage(${index})">إزالة الصورة</button>` : ''}
-              <button class="btn-sm btn-del" onclick="deleteProject(${index})">حذف</button>
+              <button class="btn-sm btn-del" onclick="deleteProject(${index})">حذف المشروع</button>
             </div>
           </div>
         `;
       });
     }
 
-    // ضغط الصورة تلقائياً قبل الحفظ
     function compressImage(file, callback) {
       const reader = new FileReader();
       reader.onload = function(e) {
@@ -1259,13 +1272,19 @@
     }
 
     function deleteProject(index) {
-      if (confirm("هل أنت متأكد من حذف هذا المشروع؟")) {
+      if (confirm("هل أنت متأكد من حذف هذا المشروع نهائياً من المعرض؟")) {
         projects.splice(index, 1);
         saveProjects();
       }
     }
 
-    // تصدير الكود بالكامل بالصور والتعديلات الجديدة لرفعه على GitHub
+    function resetToDefault() {
+      if (confirm("هل تريد استعادة النماذج الافتراضية الثلاثة؟")) {
+        projects = JSON.parse(JSON.stringify(defaultProjects));
+        saveProjects();
+      }
+    }
+
     function exportUpdatedHTML() {
       const fullDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
       const updatedDoc = fullDoc.replace(
@@ -1278,7 +1297,13 @@
     }
 
     function selectPkg(pkgName) {
-      document.getElementById('serviceType').value = pkgName;
+      const select = document.getElementById('serviceType');
+      for (let opt of select.options) {
+        if (opt.value === pkgName) {
+          select.value = pkgName;
+          return;
+        }
+      }
     }
 
     document.getElementById('whatsappForm').addEventListener('submit', function(e) {
@@ -1296,7 +1321,6 @@
       window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
     });
 
-    // تشغيل العرض عند فتح الصفحة
     renderProjects();
   </script>
 </body>
