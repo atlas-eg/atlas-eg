@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATLAS | حلول رقمية ومواقع ومتاجر إلكترونية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #080b12;
+      --bg-card: #0f1522;
+      --bg-card-hover: #141c2e;
+      --primary: #00d4ff;
+      --primary-dark: #2563eb;
+      --text-main: #ffffff;
+      --text-muted: #94a3b8;
+      --border: rgba(0, 212, 255, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* خلفية شبكية خفيفة */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: radial-gradient(rgba(0, 212, 255, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* الهيدر */
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 11, 18, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, #ffffff, var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-btn {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+
+    .nav-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    /* الواجهة الرئيسية Hero */
+    .hero {
+      text-align: center;
+      padding: 90px 0 70px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      max-width: 650px;
+      margin: 0 auto 35px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 0 8px 25px rgba(0, 212, 255, 0.25);
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: 0.3s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+    }
+
+    /* الأقسام */
+    section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2.1rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+    }
+
+    /* الخدمات */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-6px);
+      border-color: var(--primary);
+    }
+
+    .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* خطوات العمل */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .step-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 25px;
+      position: relative;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      background: rgba(0, 212, 255, 0.15);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+
+    .step-box h4 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .step-box p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* فورم التواصل السريع */
+    .contact-box {
+      background: linear-gradient(145deg, #0f172a, #090d16);
+      border: 1px solid var(--primary);
+      border-radius: 20px;
+      padding: 45px 30px;
+      max-width: 700px;
+      margin: auto;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #080b12;
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.92;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      .contact-box { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">ATLAS</a>
+      <a href="#start" class="nav-btn">ابدأ مشروعك</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- الواجهة الرئيسية -->
+    <section class="hero container">
+      <div class="badge">وكالة حلول رقمية وذكاء اصطناعي ⚡️</div>
+      <h1>نبني ونُدير <span>واجهتك الرقمية</span> باحترافية وسرعة</h1>
+      <p>نحوّل فكرتك أو مشروعك التجاري إلى حضور رقمي متكامل؛ من تصميم المواقع والمتاجر الإلكترونية، إلى إدارة حسابات إنستجرام وإنتاج محتوى إعلاني بالذكاء الاصطناعي.</p>
+      <div class="hero-btns">
+        <a href="#start" class="btn-primary">احجز استشارة مجانية الآن</a>
+        <a href="#services" class="btn-secondary">اكتشف خدماتنا</a>
+      </div>
+    </section>
+
+    <!-- الخدمات -->
+    <section id="services" class="container">
+      <div class="section-title">
+        <h2>خدماتنا في ATLAS</h2>
+        <p>كل ما يحتاجه مشروعك للانطلاق والنمو أونلاين في مكان واحد</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <span class="card-icon">🌐</span>
+          <h3>تصميم المواقع وصفحات الهبوط</h3>
+          <p>مواقع تعريفية وصفحات هبوط عصرية وسريعة، متوافقة مع جميع الشاشات ومربوطة مباشرة بوسائل تواصلك.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🛒</span>
+          <h3>بناء المتاجر الإلكترونية</h3>
+          <p>تجهيز متجر إلكتروني متكامل لعرض منتجاتك واستقبال الطلبات وتنظيم الدفع والشحن بسهولة.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📱</span>
+          <h3>إدارة صفحات إنستجرام</h3>
+          <p>تخطيط المحتوى، تنسيق الهوية البصرية، كتابة الكابشن، وإدارة حسابك لبناء ثقة وجذب عملاء حقيقيين.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🤖</span>
+          <h3>إعلانات ومحتوى بالـ AI</h3>
+          <p>إنتاج صور وفيديوهات إعلانية احترافية لمنتجاتك بأحدث أدوات الذكاء الاصطناعي وبأعلى جودة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- خطوات العمل -->
+    <section class="container">
+      <div class="section-title">
+        <h2>كيف نعمل معاً؟</h2>
+        <p>خطوات واضحة وسريعة من أول رسالة وحتى استلام مشروعك</p>
+      </div>
+      <div class="steps">
+        <div class="step-box">
+          <div class="step-num">1</div>
+          <h4>نفهم مشروعك</h4>
+          <p>تخبرنا بسطرين عن نشاطك والخدمة التي تحتاجها والجمهور المستهدف.</p>
+        </div>
