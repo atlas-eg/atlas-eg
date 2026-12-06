@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ATLAS | وكالة الحلول الرقمية والذكاء الاصطناعي</title>
+  <!-- أيقونة التبويب في المتصفح Favicon -->
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -63,11 +65,11 @@
       margin: auto;
     }
 
-    /* الهيدر */
+    /* الهيدر واللوجو */
     header {
-      padding: 18px 0;
+      padding: 14px 0;
       border-bottom: 1px solid var(--border);
-      background: rgba(6, 9, 15, 0.85);
+      background: rgba(6, 9, 15, 0.88);
       backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
@@ -80,14 +82,29 @@
       align-items: center;
     }
 
-    .logo {
-      font-size: 1.9rem;
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-logo img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--primary);
+      box-shadow: 0 0 14px rgba(0, 212, 255, 0.35);
+    }
+
+    .brand-logo span {
+      font-size: 1.8rem;
       font-weight: 900;
-      letter-spacing: 4px;
+      letter-spacing: 3px;
       background: linear-gradient(90deg, #ffffff 20%, var(--primary) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-decoration: none;
     }
 
     .nav-links {
@@ -128,7 +145,32 @@
     /* الواجهة الرئيسية */
     .hero {
       text-align: center;
-      padding: 90px 0 55px;
+      padding: 75px 0 55px;
+    }
+
+    .hero-logo-wrap {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      box-shadow: 0 0 35px rgba(0, 212, 255, 0.3);
+      animation: pulseGlow 3s infinite alternate;
+    }
+
+    .hero-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #080b12;
+      display: block;
+    }
+
+    @keyframes pulseGlow {
+      from { box-shadow: 0 0 20px rgba(0, 212, 255, 0.22); }
+      to { box-shadow: 0 0 42px rgba(0, 212, 255, 0.5); }
     }
 
     .badge {
@@ -142,14 +184,14 @@
       border-radius: 50px;
       font-size: 0.9rem;
       font-weight: 700;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .hero h1 {
-      font-size: 3rem;
+      font-size: 2.9rem;
       font-weight: 900;
       line-height: 1.3;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .hero h1 span {
@@ -162,7 +204,7 @@
       color: var(--text-muted);
       font-size: 1.15rem;
       max-width: 680px;
-      margin: 0 auto 38px;
+      margin: 0 auto 36px;
     }
 
     .hero-btns {
@@ -229,9 +271,22 @@
 
     section { padding: 75px 0; }
 
+    /* أيقونة اللوجو المصغرة في رأس كل قسم */
     .section-title {
       text-align: center;
       margin-bottom: 45px;
+    }
+
+    .section-mini-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--primary);
+      padding: 2px;
+      margin: 0 auto 10px;
+      display: block;
+      object-fit: cover;
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.25);
     }
 
     .section-title span {
@@ -266,7 +321,7 @@
       gap: 24px;
     }
 
-    /* بطاقات الخدمات الثابتة */
+    /* بطاقات الخدمات */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -634,7 +689,7 @@
 
     .submit-btn:hover { opacity: 0.92; }
 
-    /* لوحة التحكم المستقلة لإدارة المشاريع */
+    /* لوحة التحكم المستقلة */
     .admin-modal {
       display: none;
       position: fixed;
@@ -719,13 +774,35 @@
       gap: 8px;
     }
 
+    /* الفوتر */
     footer {
       text-align: center;
-      padding: 35px 0;
+      padding: 40px 0;
       border-top: 1px solid var(--border);
       color: var(--text-muted);
       font-size: 0.92rem;
       margin-top: 50px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--primary);
+      object-fit: cover;
+    }
+
+    .footer-brand strong {
+      color: #fff;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
     }
 
     .admin-trigger {
@@ -736,7 +813,7 @@
       border-radius: 8px;
       cursor: pointer;
       font-size: 0.85rem;
-      margin-top: 12px;
+      margin-top: 14px;
     }
 
     .admin-trigger:hover {
@@ -755,9 +832,13 @@
 
   <div class="top-glow"></div>
 
+  <!-- الهيدر مع اللوجو -->
   <header>
     <div class="container nav">
-      <a href="#" class="logo">ATLAS</a>
+      <a href="#" class="brand-logo">
+        <img src="logo.png" alt="ATLAS Logo" onerror="this.src='https://placehold.co/100x100/080b12/00d4ff?text=A'">
+        <span>ATLAS</span>
+      </a>
       <div class="nav-links">
         <a href="#services" class="link">خدماتنا</a>
         <a href="#portfolio" class="link">أمثلة أعمالنا</a>
@@ -769,8 +850,11 @@
   </header>
 
   <main>
-    <!-- الواجهة الرئيسية -->
+    <!-- الواجهة الرئيسية مع أيقونة اللوجو البارزة -->
     <section class="hero container">
+      <div class="hero-logo-wrap">
+        <img src="logo.png" alt="ATLAS Digital Agency" onerror="this.src='https://placehold.co/200x200/080b12/00d4ff?text=ATLAS'">
+      </div>
       <div class="badge">وكالة حلول رقمية وذكاء اصطناعي ⚡️</div>
       <h1>نبني ونُدير <span>واجهتك الرقمية</span> بأعلى معايير الاحترافية</h1>
       <p>نحوّل فكرتك أو مشروعك التجاري إلى حضور رقمي متكامل؛ من تصميم المواقع وبناء المتاجر الإلكترونية المتكاملة، إلى إدارة صفحات إنستجرام وإنتاج محتوى إعلاني بالذكاء الاصطناعي.</p>
@@ -799,9 +883,10 @@
       </div>
     </section>
 
-    <!-- الخدمات الأساسية الثابتة (تظل موجودة دائماً مهما غيرت أو حذفت من المشاريع) -->
+    <!-- الخدمات الأساسية الثابتة -->
     <section id="services" class="container">
       <div class="section-title">
+        <img src="logo.png" alt="" class="section-mini-logo" onerror="this.style.display='none'">
         <span>ماذا نقدم؟</span>
         <h2>خدماتنا الأساسية في ATLAS</h2>
         <p>حلول رقمية متكاملة مصممة لتنمية مشروعك وزيادة مبيعاتك</p>
@@ -842,9 +927,10 @@
       </div>
     </section>
 
-    <!-- معرض المشاريع المستقل (تضيف وتحذف وتبدل فيه براحتك تماماً) -->
+    <!-- معرض المشاريع المستقل -->
     <section id="portfolio" class="container">
       <div class="section-title">
+        <img src="logo.png" alt="" class="section-mini-logo" onerror="this.style.display='none'">
         <span>معرض الأعمال</span>
         <h2>أمثلة ونماذج من مشاريعنا</h2>
         <p>نماذج مختارة توضح جودة التنفيذ — يمكنك طلب مشروع مخصص لهويتك الآن</p>
@@ -863,6 +949,7 @@
     <!-- الباقات -->
     <section id="packages" class="container">
       <div class="section-title">
+        <img src="logo.png" alt="" class="section-mini-logo" onerror="this.style.display='none'">
         <span>خطط مرنة</span>
         <h2>باقات ATLAS للأعمال</h2>
         <p>اختر الباقة المناسبة لمرحلة مشروعك الحالية</p>
@@ -917,6 +1004,7 @@
     <!-- خطوات العمل -->
     <section class="container">
       <div class="section-title">
+        <img src="logo.png" alt="" class="section-mini-logo" onerror="this.style.display='none'">
         <span>آلية العمل</span>
         <h2>كيف نعمل معاً؟</h2>
         <p>4 خطوات واضحة ومنظمة من أول رسالة وحتى انطلاق مشروعك</p>
@@ -948,6 +1036,7 @@
     <!-- الأسئلة الشائعة -->
     <section id="faq" class="container">
       <div class="section-title">
+        <img src="logo.png" alt="" class="section-mini-logo" onerror="this.style.display='none'">
         <span>استفسارات شائعة</span>
         <h2>أسئلة يطرحها عملاؤنا</h2>
       </div>
@@ -975,6 +1064,7 @@
     <section id="start" class="container">
       <div class="contact-box">
         <div class="section-title" style="margin-bottom: 30px;">
+          <img src="logo.png" alt="" class="section-mini-logo" onerror="this.style.display='none'">
           <span>ابدأ الآن</span>
           <h2>تواصل مع فريق ATLAS</h2>
           <p>املأ البيانات التالية وسيتم تحويلك مباشرة لمحادثة واتساب معنا</p>
@@ -1006,7 +1096,7 @@
     </section>
   </main>
 
-  <!-- لوحة التحكم المستقلة لإدارة المشاريع والصور -->
+  <!-- لوحة التحكم المستقلة -->
   <div class="admin-modal" id="adminModal">
     <div class="admin-content">
       <div class="admin-header">
@@ -1058,15 +1148,19 @@
     <span>تواصل واتساب</span> 💬
   </a>
 
+  <!-- الفوتر مع اللوجو -->
   <footer>
     <div class="container">
+      <div class="footer-brand">
+        <img src="logo.png" alt="ATLAS" onerror="this.style.display='none'">
+        <strong>ATLAS</strong>
+      </div>
       <p>© 2026 ATLAS Digital Agency — نصنع ونُدير حضورك الرقمي</p>
       <button class="admin-trigger" onclick="openAdminWithPass()">⚙️ إدارة أمثلة المشاريع</button>
     </div>
   </footer>
 
   <script>
-    // النماذج الافتراضية العامة (مستقلة تماماً عن قسم الخدمات)
     const defaultProjects = [
       {
         title: "بناء متاجر إلكترونية متكاملة",
@@ -1097,7 +1191,6 @@
       }
     ];
 
-    // نستخدم مفتاح تخزين جديد v3 لضمان عدم ظهور أي بيانات قديمة مخزنة
     let projects = JSON.parse(localStorage.getItem('atlas_projects_v3'));
     if (!projects) {
       projects = defaultProjects;
