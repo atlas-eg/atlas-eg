@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ATLAS | وكالة الحلول الرقمية والذكاء الاصطناعي</title>
-  <!-- أيقونة التبويب في المتصفح Favicon -->
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,8 +11,8 @@
   <style>
     :root {
       --bg-main: #06090f;
-      --bg-card: #101726;
-      --bg-card-hover: #162036;
+      --bg-card: #0f1624;
+      --bg-card-hover: #151f33;
       --primary: #00d4ff;
       --primary-dark: #2563eb;
       --accent-glow: rgba(0, 212, 255, 0.35);
@@ -41,7 +40,7 @@
       content: "";
       position: fixed;
       top: 0; left: 0; width: 100%; height: 100%;
-      background-image: radial-gradient(rgba(0, 212, 255, 0.07) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(0, 212, 255, 0.06) 1px, transparent 1px);
       background-size: 30px 30px;
       z-index: -2;
       pointer-events: none;
@@ -52,8 +51,8 @@
       top: -150px;
       left: 50%;
       transform: translateX(-50%);
-      width: 600px;
-      height: 400px;
+      width: 650px;
+      height: 420px;
       background: radial-gradient(circle, rgba(37, 99, 235, 0.25) 0%, rgba(0, 212, 255, 0.08) 45%, transparent 70%);
       z-index: -1;
       pointer-events: none;
@@ -65,12 +64,12 @@
       margin: auto;
     }
 
-    /* الهيدر واللوجو */
+    /* الهيدر */
     header {
       padding: 14px 0;
       border-bottom: 1px solid var(--border);
-      background: rgba(6, 9, 15, 0.88);
-      backdrop-filter: blur(12px);
+      background: rgba(6, 9, 15, 0.9);
+      backdrop-filter: blur(14px);
       position: sticky;
       top: 0;
       z-index: 1000;
@@ -109,7 +108,7 @@
 
     .nav-links {
       display: flex;
-      gap: 24px;
+      gap: 22px;
       align-items: center;
     }
 
@@ -122,6 +121,26 @@
     }
 
     .nav-links a.link:hover {
+      color: var(--primary);
+    }
+
+    .ig-nav-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 8px 15px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.3s;
+    }
+
+    .ig-nav-btn:hover {
+      border-color: var(--primary);
       color: var(--primary);
     }
 
@@ -142,15 +161,46 @@
       box-shadow: 0 6px 20px var(--accent-glow);
     }
 
+    .menu-toggle {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 1.4rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* قائمة الموبايل */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      background: #0b111e;
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
     /* الواجهة الرئيسية */
     .hero {
       text-align: center;
-      padding: 75px 0 55px;
+      padding: 75px 0 50px;
     }
 
     .hero-logo-wrap {
-      width: 120px;
-      height: 120px;
+      width: 124px;
+      height: 124px;
       margin: 0 auto 22px;
       border-radius: 50%;
       padding: 4px;
@@ -170,7 +220,7 @@
 
     @keyframes pulseGlow {
       from { box-shadow: 0 0 20px rgba(0, 212, 255, 0.22); }
-      to { box-shadow: 0 0 42px rgba(0, 212, 255, 0.5); }
+      to { box-shadow: 0 0 44px rgba(0, 212, 255, 0.52); }
     }
 
     .badge {
@@ -245,6 +295,7 @@
       background: var(--bg-card-hover);
     }
 
+    /* شريط الإحصائيات */
     .stats-bar {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -258,7 +309,7 @@
     }
 
     .stat-item h3 {
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 900;
       color: var(--primary);
     }
@@ -269,24 +320,30 @@
       margin: 0;
     }
 
+    /* شريط التقنيات والأدوات */
+    .tech-strip {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tech-pill {
+      background: rgba(15, 22, 36, 0.8);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
     section { padding: 75px 0; }
 
-    /* أيقونة اللوجو المصغرة في رأس كل قسم */
     .section-title {
       text-align: center;
       margin-bottom: 45px;
-    }
-
-    .section-mini-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--primary);
-      padding: 2px;
-      margin: 0 auto 10px;
-      display: block;
-      object-fit: cover;
-      box-shadow: 0 0 12px rgba(0, 212, 255, 0.25);
     }
 
     .section-title span {
@@ -371,6 +428,26 @@
       font-size: 0.9rem;
     }
 
+    /* لماذا ATLAS */
+    .why-card {
+      background: linear-gradient(145deg, #0e1523, #090e18);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      border-right: 4px solid var(--primary);
+    }
+
+    .why-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .why-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
     /* معرض الأعمال والفلترة */
     .filter-btns {
       display: flex;
@@ -416,7 +493,7 @@
     }
 
     .portfolio-img-box {
-      height: 200px;
+      height: 195px;
       width: 100%;
       overflow: hidden;
       position: relative;
@@ -442,7 +519,7 @@
     }
 
     .portfolio-placeholder span {
-      font-size: 3rem;
+      font-size: 3.2rem;
       display: block;
     }
 
@@ -450,7 +527,7 @@
       position: absolute;
       top: 14px;
       right: 14px;
-      background: rgba(6, 9, 15, 0.85);
+      background: rgba(6, 9, 15, 0.88);
       border: 1px solid var(--border);
       color: var(--primary);
       padding: 4px 12px;
@@ -491,12 +568,13 @@
     .live-btn {
       background: rgba(0, 212, 255, 0.12);
       color: var(--primary);
-      padding: 5px 14px;
+      padding: 6px 14px;
       border-radius: 8px;
       text-decoration: none;
       font-size: 0.85rem;
       font-weight: 700;
       border: 1px solid var(--border);
+      cursor: pointer;
       transition: 0.3s;
     }
 
@@ -689,8 +767,8 @@
 
     .submit-btn:hover { opacity: 0.92; }
 
-    /* لوحة التحكم المستقلة */
-    .admin-modal {
+    /* المودال (تفاصيل المشروع + لوحة التحكم) */
+    .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
@@ -701,16 +779,16 @@
       padding: 30px 15px;
     }
 
-    .admin-content {
+    .modal-box {
       background: #0d1422;
       border: 1px solid var(--primary);
       border-radius: 20px;
-      max-width: 760px;
+      max-width: 740px;
       margin: auto;
       padding: 30px;
     }
 
-    .admin-header {
+    .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -719,7 +797,7 @@
       margin-bottom: 20px;
     }
 
-    .close-admin {
+    .close-btn {
       background: #ef4444;
       color: #fff;
       border: none;
@@ -788,12 +866,12 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .footer-brand img {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: 1px solid var(--primary);
       object-fit: cover;
@@ -801,8 +879,32 @@
 
     .footer-brand strong {
       color: #fff;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       letter-spacing: 2px;
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .social-link {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 7px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .social-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .admin-trigger {
@@ -813,7 +915,7 @@
       border-radius: 8px;
       cursor: pointer;
       font-size: 0.85rem;
-      margin-top: 14px;
+      margin-top: 10px;
     }
 
     .admin-trigger:hover {
@@ -821,8 +923,9 @@
       color: var(--primary);
     }
 
-    @media (max-width: 768px) {
-      .nav-links a.link { display: none; }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: block; }
       .hero h1 { font-size: 2.1rem; }
       .contact-box { padding: 30px 20px; }
     }
@@ -832,7 +935,7 @@
 
   <div class="top-glow"></div>
 
-  <!-- الهيدر مع اللوجو -->
+  <!-- الهيدر -->
   <header>
     <div class="container nav">
       <a href="#" class="brand-logo">
@@ -841,16 +944,28 @@
       </a>
       <div class="nav-links">
         <a href="#services" class="link">خدماتنا</a>
+        <a href="#why" class="link">لماذا ATLAS؟</a>
         <a href="#portfolio" class="link">أمثلة أعمالنا</a>
         <a href="#packages" class="link">الباقات</a>
         <a href="#faq" class="link">الأسئلة الشائعة</a>
+        <a href="https://instagram.com/atlas.studio.eg" target="_blank" class="ig-nav-btn">إنستجرام ↗</a>
         <a href="#start" class="nav-btn">ابدأ مشروعك</a>
       </div>
+      <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#services" onclick="toggleMobileMenu()">خدماتنا</a>
+      <a href="#why" onclick="toggleMobileMenu()">لماذا ATLAS؟</a>
+      <a href="#portfolio" onclick="toggleMobileMenu()">أمثلة أعمالنا</a>
+      <a href="#packages" onclick="toggleMobileMenu()">الباقات</a>
+      <a href="#faq" onclick="toggleMobileMenu()">الأسئلة الشائعة</a>
+      <a href="https://instagram.com/atlas.studio.eg" target="_blank">حساب إنستجرام ↗</a>
+      <a href="#start" onclick="toggleMobileMenu()" style="color:var(--primary);">ابدأ مشروعك الآن ←</a>
     </div>
   </header>
 
   <main>
-    <!-- الواجهة الرئيسية مع أيقونة اللوجو البارزة -->
+    <!-- الواجهة الرئيسية -->
     <section class="hero container">
       <div class="hero-logo-wrap">
         <img src="logo.png" alt="ATLAS Digital Agency" onerror="this.src='https://placehold.co/200x200/080b12/00d4ff?text=ATLAS'">
@@ -860,9 +975,18 @@
       <p>نحوّل فكرتك أو مشروعك التجاري إلى حضور رقمي متكامل؛ من تصميم المواقع وبناء المتاجر الإلكترونية المتكاملة، إلى إدارة صفحات إنستجرام وإنتاج محتوى إعلاني بالذكاء الاصطناعي.</p>
       <div class="hero-btns">
         <a href="#start" class="btn-primary">احجز استشارة مجانية الآن</a>
-        <a href="#services" class="btn-secondary">اكتشف خدماتنا</a>
+        <a href="#portfolio" class="btn-secondary">شاهد نماذج أعمالنا</a>
       </div>
 
+      <!-- شريط التقنيات -->
+      <div class="tech-strip">
+        <span class="tech-pill">🌐 Web & Landing Pages</span>
+        <span class="tech-pill">🛒 E-Commerce & Odoo</span>
+        <span class="tech-pill">🤖 AI Video & Visuals</span>
+        <span class="tech-pill">📱 Instagram Growth</span>
+      </div>
+
+      <!-- شريط الإحصائيات -->
       <div class="stats-bar">
         <div class="stat-item">
           <h3>+100%</h3>
@@ -886,7 +1010,6 @@
     <!-- الخدمات الأساسية الثابتة -->
     <section id="services" class="container">
       <div class="section-title">
-        <img src="logo.png" alt="" class="section-mini-logo" onerror="this.style.display='none'">
         <span>ماذا نقدم؟</span>
         <h2>خدماتنا الأساسية في ATLAS</h2>
         <p>حلول رقمية متكاملة مصممة لتنمية مشروعك وزيادة مبيعاتك</p>
@@ -927,10 +1050,32 @@
       </div>
     </section>
 
+    <!-- لماذا ATLAS؟ -->
+    <section id="why" class="container">
+      <div class="section-title">
+        <span>الميزة التنافسية</span>
+        <h2>لماذا يختار أصحاب المشاريع ATLAS؟</h2>
+        <p>نجمع بين الخبرة البرمجية والتسويق الذكي لنوفر عليك الوقت والتكلفة</p>
+      </div>
+      <div class="grid-3">
+        <div class="why-card">
+          <h3>⚡ تنفيذ سريع بدون تعقيد</h3>
+          <p>نلتزم بمواعيد تسليم دقيقة ونبدأ العمل على مشروعك فوراً مع إطلاعك على كل خطوة أولاً بأول.</p>
+        </div>
+        <div class="why-card">
+          <h3>🎯 تصميم يركز على المبيعات</h3>
+          <p>لا نصمم مجرد شكل جميل، بل نبني تجربة مستخدم تسهل على عميلك الطلب والتواصل معك بضغطة واحدة.</p>
+        </div>
+        <div class="why-card">
+          <h3>💡 دمج الذكاء الاصطناعي</h3>
+          <p>نستخدم أحدث تقنيات الـ AI لإنتاج محتوى إعلاني احترافي بتكلفة أقل وجودة تنافس الشركات الكبرى.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- معرض المشاريع المستقل -->
     <section id="portfolio" class="container">
       <div class="section-title">
-        <img src="logo.png" alt="" class="section-mini-logo" onerror="this.style.display='none'">
         <span>معرض الأعمال</span>
         <h2>أمثلة ونماذج من مشاريعنا</h2>
         <p>نماذج مختارة توضح جودة التنفيذ — يمكنك طلب مشروع مخصص لهويتك الآن</p>
@@ -943,13 +1088,63 @@
         <button class="filter-btn" onclick="filterProjects('design', this)">تصميم ومحتوى AI</button>
       </div>
 
-      <div class="grid-3" id="portfolioGrid"></div>
+      <div class="grid-3" id="portfolioGrid">
+        <div class="portfolio-card" data-category="store">
+          <div class="portfolio-img-box">
+            <span class="portfolio-tag">متجر إلكتروني</span>
+            <div class="portfolio-placeholder"><span>🛒</span></div>
+          </div>
+          <div class="portfolio-body">
+            <div>
+              <h3>بناء متاجر إلكترونية متكاملة</h3>
+              <p>تصميم وتجهيز متاجر إلكترونية احترافية لعرض المنتجات بأقسام منظمة، سلة مشتريات ذكية، وربط وسائل الدفع والشحن.</p>
+            </div>
+            <div class="portfolio-actions">
+              <button class="live-btn" onclick="openProjectDetails(0)">التفاصيل</button>
+              <a href="#start" class="portfolio-link" onclick="selectPkg('بناء متجر إلكتروني')">اطلب مثله ←</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-card" data-category="web">
+          <div class="portfolio-img-box">
+            <span class="portfolio-tag">موقع تعريفي</span>
+            <div class="portfolio-placeholder"><span>🌐</span></div>
+          </div>
+          <div class="portfolio-body">
+            <div>
+              <h3>تصميم مواقع وصفحات هبوط</h3>
+              <p>تطوير مواقع عصرية سريعة الاستجابة للعيادات والشركات والبراندات مع ربط مباشر بالحجز والتواصل.</p>
+            </div>
+            <div class="portfolio-actions">
+              <button class="live-btn" onclick="openProjectDetails(1)">التفاصيل</button>
+              <a href="#start" class="portfolio-link" onclick="selectPkg('تصميم موقع أو صفحة هبوط')">اطلب مثله ←</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-card" data-category="design">
+          <div class="portfolio-img-box">
+            <span class="portfolio-tag">تصميم ومحتوى AI</span>
+            <div class="portfolio-placeholder"><span>🎨</span></div>
+          </div>
+          <div class="portfolio-body">
+            <div>
+              <h3>هوية بصرية ومحتوى بالـ AI</h3>
+              <p>تصميم بوستات سوشيال ميديا وحملات إعلانية احترافية بالذكاء الاصطناعي تبرز هوية مشروعك وتجذب العملاء.</p>
+            </div>
+            <div class="portfolio-actions">
+              <button class="live-btn" onclick="openProjectDetails(2)">التفاصيل</button>
+              <a href="#start" class="portfolio-link" onclick="selectPkg('تصميمات وإعلانات بالذكاء الاصطناعي')">اطلب مثله ←</a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- الباقات -->
     <section id="packages" class="container">
       <div class="section-title">
-        <img src="logo.png" alt="" class="section-mini-logo" onerror="this.style.display='none'">
         <span>خطط مرنة</span>
         <h2>باقات ATLAS للأعمال</h2>
         <p>اختر الباقة المناسبة لمرحلة مشروعك الحالية</p>
@@ -1004,7 +1199,6 @@
     <!-- خطوات العمل -->
     <section class="container">
       <div class="section-title">
-        <img src="logo.png" alt="" class="section-mini-logo" onerror="this.style.display='none'">
         <span>آلية العمل</span>
         <h2>كيف نعمل معاً؟</h2>
         <p>4 خطوات واضحة ومنظمة من أول رسالة وحتى انطلاق مشروعك</p>
@@ -1036,7 +1230,6 @@
     <!-- الأسئلة الشائعة -->
     <section id="faq" class="container">
       <div class="section-title">
-        <img src="logo.png" alt="" class="section-mini-logo" onerror="this.style.display='none'">
         <span>استفسارات شائعة</span>
         <h2>أسئلة يطرحها عملاؤنا</h2>
       </div>
@@ -1064,7 +1257,6 @@
     <section id="start" class="container">
       <div class="contact-box">
         <div class="section-title" style="margin-bottom: 30px;">
-          <img src="logo.png" alt="" class="section-mini-logo" onerror="this.style.display='none'">
           <span>ابدأ الآن</span>
           <h2>تواصل مع فريق ATLAS</h2>
           <p>املأ البيانات التالية وسيتم تحويلك مباشرة لمحادثة واتساب معنا</p>
@@ -1096,18 +1288,34 @@
     </section>
   </main>
 
-  <!-- لوحة التحكم المستقلة -->
-  <div class="admin-modal" id="adminModal">
-    <div class="admin-content">
-      <div class="admin-header">
+  <!-- نافذة معاينة تفاصيل المشروع -->
+  <div class="modal-overlay" id="detailsModal">
+    <div class="modal-box" style="max-width: 580px;">
+      <div class="modal-header">
+        <h3 id="modalProjTitle">تفاصيل المشروع</h3>
+        <button class="close-btn" onclick="closeDetailsModal()">✕</button>
+      </div>
+      <div id="modalProjMedia" style="margin-bottom:16px; border-radius:12px; overflow:hidden; text-align:center;"></div>
+      <p id="modalProjDesc" style="color:var(--text-muted); margin-bottom:20px; font-size:1rem;"></p>
+      <div style="display:flex; gap:12px; justify-content:flex-end;">
+        <a id="modalProjLive" href="#" target="_blank" class="btn-secondary" style="padding:10px 20px; font-size:0.95rem; display:none;">معاينة لايف ↗</a>
+        <a href="#start" class="btn-primary" style="padding:10px 22px; font-size:0.95rem;" onclick="closeDetailsModal()">اطلب مشروع مشابه</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- لوحة التحكم المستقلة لإدارة المشاريع -->
+  <div class="modal-overlay" id="adminModal">
+    <div class="modal-box">
+      <div class="modal-header">
         <h3>⚙️ إدارة أمثلة المشاريع (إضافة / حذف / تبديل)</h3>
-        <button class="close-admin" onclick="toggleAdmin(false)">إغلاق ✕</button>
+        <button class="close-btn" onclick="toggleAdmin(false)">إغلاق ✕</button>
       </div>
 
       <form id="addProjectForm" style="margin-bottom: 25px; border-bottom: 1px solid var(--border); padding-bottom: 20px;">
         <div class="form-group">
           <label>اسم المشروع أو النموذج</label>
-          <input type="text" id="newTitle" placeholder="مثال: متجر Mystickers أو موقع عيادة" required />
+          <input type="text" id="newTitle" placeholder="مثال: متجر إلكتروني أو موقع عيادة" required />
         </div>
         <div class="form-group">
           <label>التصنيف</label>
@@ -1148,7 +1356,7 @@
     <span>تواصل واتساب</span> 💬
   </a>
 
-  <!-- الفوتر مع اللوجو -->
+  <!-- الفوتر -->
   <footer>
     <div class="container">
       <div class="footer-brand">
@@ -1156,6 +1364,10 @@
         <strong>ATLAS</strong>
       </div>
       <p>© 2026 ATLAS Digital Agency — نصنع ونُدير حضورك الرقمي</p>
+      <div class="social-row">
+        <a href="https://instagram.com/atlas.studio.eg" target="_blank" class="social-link">Instagram 📱</a>
+        <a href="https://wa.me/201557873884" target="_blank" class="social-link">WhatsApp 💬</a>
+      </div>
       <button class="admin-trigger" onclick="openAdminWithPass()">⚙️ إدارة أمثلة المشاريع</button>
     </div>
   </footer>
@@ -1191,14 +1403,18 @@
       }
     ];
 
-    let projects = JSON.parse(localStorage.getItem('atlas_projects_v3'));
+    let projects = JSON.parse(localStorage.getItem('atlas_projects_v4'));
     if (!projects) {
       projects = defaultProjects;
     }
     let currentFilter = 'all';
 
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+
     function saveProjects() {
-      localStorage.setItem('atlas_projects_v3', JSON.stringify(projects));
+      localStorage.setItem('atlas_projects_v4', JSON.stringify(projects));
       renderProjects();
       renderManageList();
     }
@@ -1207,7 +1423,8 @@
       const grid = document.getElementById('portfolioGrid');
       grid.innerHTML = '';
 
-      const filtered = projects.filter(p => currentFilter === 'all' || p.category === currentFilter);
+      const filtered = projects.map((p, idx) => ({ ...p, origIndex: idx }))
+                               .filter(p => currentFilter === 'all' || p.category === currentFilter);
 
       if (filtered.length === 0) {
         grid.innerHTML = `
@@ -1225,9 +1442,9 @@
           ? `<img src="${proj.image}" alt="${proj.title}">`
           : `<div class="portfolio-placeholder"><span>${proj.emoji || '🚀'}</span></div>`;
 
-        const liveBtnHtml = proj.link
+        const actionLeft = proj.link
           ? `<a href="${proj.link}" target="_blank" class="live-btn">معاينة لايف ↗</a>`
-          : `<span></span>`;
+          : `<button class="live-btn" onclick="openProjectDetails(${proj.origIndex})">التفاصيل</button>`;
 
         grid.innerHTML += `
           <div class="portfolio-card">
@@ -1241,13 +1458,39 @@
                 <p>${proj.desc}</p>
               </div>
               <div class="portfolio-actions">
-                ${liveBtnHtml}
+                ${actionLeft}
                 <a href="#start" class="portfolio-link" onclick="selectPkg('${proj.title}')">اطلب مثله ←</a>
               </div>
             </div>
           </div>
         `;
       });
+    }
+
+    function openProjectDetails(index) {
+      const proj = projects[index];
+      if (!proj) return;
+      document.getElementById('modalProjTitle').textContent = proj.title;
+      document.getElementById('modalProjDesc').textContent = proj.desc;
+
+      const mediaBox = document.getElementById('modalProjMedia');
+      mediaBox.innerHTML = proj.image
+        ? `<img src="${proj.image}" style="width:100%; max-height:300px; object-fit:cover; border-radius:12px;">`
+        : `<div style="background:#06090f; padding:35px; border-radius:12px; font-size:3.5rem;">${proj.emoji || '🚀'}</div>`;
+
+      const liveBtn = document.getElementById('modalProjLive');
+      if (proj.link) {
+        liveBtn.href = proj.link;
+        liveBtn.style.display = 'inline-block';
+      } else {
+        liveBtn.style.display = 'none';
+      }
+
+      document.getElementById('detailsModal').style.display = 'block';
+    }
+
+    function closeDetailsModal() {
+      document.getElementById('detailsModal').style.display = 'none';
     }
 
     function filterProjects(category, btn) {
