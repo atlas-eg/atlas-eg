@@ -1128,9 +1128,176 @@
         grid.innerHTML += `
           <div class="portfolio-card">
             <div class="portfolio-img-box">
-              <span class="portfolio-tag">${proj.tag}</span>${mediaHtml}
+              <span class="portfolio-tag">${proj.tag}</span>
+              ${mediaHtml}
             </div>
             <div class="portfolio-body">
               <div>
                 <h3>${proj.title}</h3>
-                <p>${
+                <p>${proj.desc}</p>
+              </div>
+              <div class="portfolio-actions">
+                ${liveBtnHtml}
+                <a href="#start" class="portfolio-link">اطلب مثله ←</a>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function filterProjects(category, btn) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProjects();
+    }
+
+    // إدارة لوحة التحكم
+    function openAdminWithPass() {
+      const pass = prompt("أدخل رمز الإدارة (الافتراضي: 1234):");
+      if (pass === "1234") {
+        toggleAdmin(true);
+      } else if (pass !== null) {
+        alert("الرمز غير صحيح!");
+      }
+    }
+
+    function toggleAdmin(show) {
+      document.getElementById('adminModal').style.display = show ? 'block' : 'none';
+      if (show) renderManageList();
+    }
+
+    function renderManageList() {
+      const list = document.getElementById('manageList');
+      list.innerHTML = '';
+      projects.forEach((proj, index) => {
+        list.innerHTML += `
+          <div class="manage-item">
+            <div>
+              <strong>${proj.title}</strong>
+              <span style="color:var(--text-muted); font-size:0.82rem; display:block;">${proj.image ? '🖼️ يحتوي على صورة' : 'بدون صورة (افتراضي)'}</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <label class="btn-sm btn-change-img" style="cursor:pointer;">
+                تغيير/رفع صورة
+                <input type="file" accept="image/*" style="display:none;" onchange="changeProjectImage(${index}, this)">
+              </label>
+              ${proj.image ? `<button class="btn-sm" style="background:#475569;color:#fff;" onclick="removeProjectImage(${index})">إزالة الصورة</button>` : ''}
+              <button class="btn-sm btn-del" onclick="deleteProject(${index})">حذف</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // ضغط الصورة تلقائياً قبل الحفظ
+    function compressImage(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 700;
+          const scale = maxW / img.width;
+          canvas.width = img.width > maxW ? maxW : img.width;
+          canvas.height = img.width > maxW ? img.height * scale : img.height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL('image/jpeg', 0.75));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById('addProjectForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('newTitle').value.trim();
+      const category = document.getElementById('newCategory').value;
+      const desc = document.getElementById('newDesc').value.trim();
+      const link = document.getElementById('newLink').value.trim();
+      const fileInput = document.getElementById('newImageFile');
+
+      const tagMap = { store: "متجر إلكتروني", web: "موقع أو نظام", design: "تصميم ومحتوى AI" };
+      const emojiMap = { store: "🛒", web: "🌐", design: "🎨" };
+
+      const finishAdd = (imgData) => {
+        projects.unshift({
+          title,
+          category,
+          tag: tagMap[category],
+          emoji: emojiMap[category],
+          desc,
+          link,
+          image: imgData || ""
+        });
+        saveProjects();
+        e.target.reset();
+        alert("تم إضافة المشروع بنجاح!");
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        compressImage(fileInput.files[0], finishAdd);
+      } else {
+        finishAdd("");
+      }
+    });
+
+    function changeProjectImage(index, input) {
+      if (input.files && input.files[0]) {
+        compressImage(input.files[0], function(imgData) {
+          projects[index].image = imgData;
+          saveProjects();
+        });
+      }
+    }
+
+    function removeProjectImage(index) {
+      projects[index].image = "";
+      saveProjects();
+    }
+
+    function deleteProject(index) {
+      if (confirm("هل أنت متأكد من حذف هذا المشروع؟")) {
+        projects.splice(index, 1);
+        saveProjects();
+      }
+    }
+
+    // تصدير الكود بالكامل بالصور والتعديلات الجديدة لرفعه على GitHub
+    function exportUpdatedHTML() {
+      const fullDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const updatedDoc = fullDoc.replace(
+        /const defaultProjects = \[[\s\S]*?\];/,
+        `const defaultProjects = ${JSON.stringify(projects, null, 2)};`
+      );
+      navigator.clipboard.writeText(updatedDoc).then(() => {
+        document.getElementById('exportMsg').style.display = 'block';
+      });
+    }
+
+    function selectPkg(pkgName) {
+      document.getElementById('serviceType').value = pkgName;
+    }
+
+    document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const service = document.getElementById('serviceType').value;
+      const details = document.getElementById('projectDetails').value.trim();
+      const phone = "201557873884";
+
+      const message = `أهلاً فريق ATLAS 👋%0A` +
+                      `*الاسم/المشروع:* ${encodeURIComponent(name)}%0A` +
+                      `*الخدمة المطلوبة:* ${encodeURIComponent(service)}%0A` +
+                      `*التفاصيل:* ${encodeURIComponent(details)}`;
+
+      window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+    });
+
+    // تشغيل العرض عند فتح الصفحة
+    renderProjects();
+  </script>
+</body>
+</html>
